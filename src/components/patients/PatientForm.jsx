@@ -70,7 +70,45 @@ function PatientForm({ onSave, onCancel }) {
       alert('Por favor, preencha Nome e CPF.');
       return;
     }
-    onSave(formData);
+    onSave(
+    {nome: formData.nome,
+  nomeSocial: formData.nomeSocial,
+  dataNascimento: formData.dataNascimento,
+  genero: formData.genero,
+  documento: formData.documento,
+  numeroDocumento: formData.numeroDocumento,
+  cpf: formData.cpf,
+  profissao: formData.profissao,
+  nomeMae: formData.nomeMae,
+  profissaoMae: formData.profissaoMae,
+  nomePai: formData.nomePai,
+  profissaoPai: formData.profissaoPai,
+  nomeResponsavel: formData.nomeResponsavel,
+  cpfResponsavel: formData.cpfResponsavel,
+  nomeConjuge: formData.nomeConjuge,
+  outroId: formData.outroId,
+  endereco: {
+    cep: formData.cep,
+    cidade: formData.cidade,
+    estado: formData.estado,
+    bairro: formData.bairro,
+    logradouro: formData.rua,
+    numero: formData.numero,
+    complemento: formData.complemento,
+  },
+
+  contato: {
+    email: formData.email,
+    telefone1: formData.telefone1,
+    telefone2: formData.telefone2,
+    telefone3: formData.telefone3,
+  },
+
+  observacoes: formData.observacoes,
+}
+
+      
+    );
   };
 
   return (

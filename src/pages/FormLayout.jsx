@@ -7,11 +7,32 @@ import PatientForm from '../components/patients/PatientForm';
 function FormLayout() {
   // Este estado vai controlar qual "tela" mostrar: 'list' (lista) ou 'form' (formulário)
   const [view, setView] = useState('list');
+  
+  
+  var myHeaders = new Headers();
+  myHeaders.append("Content-Type", "application/json");
 
   // Função que será chamada para "salvar" o paciente
   const handleSavePatient = (patientData) => {
     console.log('Salvando paciente:', patientData);
-    alert(`Paciente "${patientData.nome}" salvo com sucesso! (Simulação)`); //altere isso para integração com backend
+
+    var raw = JSON.stringify(patientData)
+
+    var requestOptions = {
+      method:'POST',
+      header: myHeaders,
+      body:raw,
+      redirect:'follow'
+
+    }
+
+
+  fetch("https://mock.apidog.com/m1/1053378-0-default/pacientes", requestOptions)
+    .then(response => response.text())
+    .then(result => console.log(result))
+    .catch(error => console.log('error', error));
+      
+    alert(`Paciente "${patientData.nome}" salvo com sucesso!`); //altere isso para integração com backend
     // Após salvar, voltamos para a tela de lista
     setView('list');
   };

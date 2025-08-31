@@ -1,38 +1,28 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 
-// Seus dados JSON estáticos
-const dadosEstáticos = {
-    "success": true,
-    "data": [
-        {
-            "id": "123e4567-e89b-12d3-a456-426614174000",
-            "nome": "João Silva Santos",
-            "nome_social": "João Silva",
-            "cpf": "123.456.789-00",
-            "data_nascimento": "1985-03-15",
-            "sexo": "masculino",
-            "telefone": "+55 (11) 99999-8888",
-            "email": "joao.silva@email.com",
-            "status": "ativo",
-            "created_at": "2024-01-15T10:30:00Z",
-            "updated_at": "2024-02-20T14:45:00Z"
-        }
-    ],
-    "pagination": {
-        "current_page": 1,
-        "per_page": 20,
-        "total_pages": 5,
-        "total_records": 95,
-        "has_next": true,
-        "has_previous": false
-    }
-};
 
 function Table() {
+
   // Usamos useState para guardar os dados, o que é uma boa prática
-  const [resposta, setResposta] = useState(dadosEstáticos);
+  //const [resposta, setResposta] = useState(dadosEstáticos);
   
-  const { data: pacientes, pagination } = resposta;
+  //const { data: pacientes, pagination } = resposta;
+
+  let [pacientes, setPacientes] = useState([])
+
+  var requestOptions = {
+    method:'GET',
+    redirect:'follow'
+  }
+
+useEffect(() => {
+  console.log('hsjduhdeu')
+  fetch('https://mock.apidog.com/m1/1053378-0-default/pacientes', requestOptions)
+  .then(response =>  response.json())
+  .then(result => setPacientes(result['data']))
+  
+  .catch(error => console.log('Erro para encontrar pacientes no banco de dados', error))}, [])
+
 
   return (
     <>
