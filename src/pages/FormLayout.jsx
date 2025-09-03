@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import PatientList from '../components/patients/PatientList';
 import PatientForm from '../components/patients/PatientForm';
 
-function FormLayout() {
+function FormLayout( ) {
   // Este estado vai controlar qual "tela" mostrar: 'list' (lista) ou 'form' (formulário)
   const [view, setView] = useState('list');
   
@@ -55,6 +55,8 @@ function FormLayout() {
               <PatientForm
                 onSave={handleSavePatient}
                 onCancel={() => setView('list')}
+                PatientDict={{}}
+               
               />
             )}
           </div>

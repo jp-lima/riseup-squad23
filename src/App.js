@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Sidebar from './components/Sidebar';
 import Header from './components/Header';
 import StatsCard from './components/StatsCard';
@@ -14,11 +14,19 @@ import EmailApp from "./pages/EmailApp";
 import ChatApp from "./pages/ChatApp";
 import GalleryApp from "./pages/GalleryApp";
 import FormLayout from './pages/FormLayout';
+import EditPage from './pages/EditPage';
+import PatientList from './components/patients/PatientList';
+import Details from './pages/Details';
 
 
 function App() {
   const [isSidebarActive, setIsSidebarActive] = useState(true);
   const [currentPage, setCurrentPage] = useState('dashboard');
+
+  const [patientID, setPatientID] = useState(0)
+
+
+
 
   const toggleSidebar = () => {
     setIsSidebarActive(!isSidebarActive);
@@ -26,10 +34,10 @@ function App() {
 
 const renderPageContent = () => {
   if (currentPage === 'form-layout') {
-    return <FormLayout />;
+    return <FormLayout/>;
   } 
   else if (currentPage === 'table') {
-    return <Table />;
+    return <Table setCurrentPage={setCurrentPage} setPatientID={setPatientID}/>;
   }
   else if (currentPage === 'data-table') {
     return <DataTable />;
@@ -45,6 +53,13 @@ const renderPageContent = () => {
   }
   else if (currentPage === 'gallery-app') {
     return <GalleryApp />;
+  }
+  else if(currentPage === 'edit-page-paciente'){
+    
+    return <EditPage  id={patientID} />
+  }
+  else if(currentPage === 'details-page-paciente'){
+    return <Details/>
   }
 
 

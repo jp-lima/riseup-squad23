@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
 
 
-function Table() {
+function Table( {setCurrentPage, setPatientID}) {
+
 
 
     // Função para excluir paciente
@@ -27,10 +28,16 @@ function Table() {
     
     console.log(e.target.value)
 
-    if(value === 'verdetalhes'){}
+    if(value === 'verdetalhes'){
+      setCurrentPage('details-page-paciente')
+    }
 
     if(value === 'editar')
-    {}
+    {setCurrentPage('edit-page-paciente')
+    setPatientID(id)
+      
+      
+    }
     
     if(value === 'excluir'){
       console.log(`Excluir ${id}`)
@@ -129,5 +136,6 @@ useEffect(() => {
     </>
   );
 }
+
 
 export default Table;

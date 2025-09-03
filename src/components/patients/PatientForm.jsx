@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import InputMask from "react-input-mask";
 
-function PatientForm({ onSave, onCancel }) {
+function PatientForm({ onSave, onCancel, PatientDict }) {
 
 
   const FormatTelefones = (valor) => {
@@ -14,8 +14,6 @@ function PatientForm({ onSave, onCancel }) {
     .replace(/(\d{2})(\d)/, '$1) $2' )
     .replace(/(\d)(\d{4})/, '$1 $2')
     .replace(/(\d{4})(\d{4})/, '$1-$2')
-
-   
   }
 
 
@@ -34,31 +32,31 @@ function PatientForm({ onSave, onCancel }) {
 
 
   const [formData, setFormData] = useState({
-    nome: '',
-    nomeSocial: '',
-    dataNascimento: '',
-    genero: '',
+    nome: PatientDict.nome,
+    nomeSocial: PatientDict.nome_social,
+    dataNascimento: PatientDict.data_nascimento,
+    genero: PatientDict.sexo,
     documento: '',
     numeroDocumento: '',
-    cpf: '',
-    profissao: '',
-    nomeMae: '',
-    profissaoMae: '',
-    nomePai: '',
-    profissaoPai: '',
+    cpf: PatientDict.cpf,
+    profissao: PatientDict.profissao ,
+    nomeMae: PatientDict.nome_mae,
+    profissaoMae: PatientDict.profissao_mae,
+    nomePai: PatientDict.nome_pai,
+    profissaoPai: PatientDict.profissao_pai,
     nomeResponsavel: '',
     cpfResponsavel: '',
     nomeConjuge: '',
     outroId: '',
     cep: '',
-    cidade: '',
-    estado: '',
-    bairro: '',
-    rua: '',
+    cidade: PatientDict.cidade,
+    estado: PatientDict.estado,
+    bairro: PatientDict.bairro,
+    rua: PatientDict.logradouro,
     numero: '',
     complemento: '',
-    email: '',
-    telefone1: '',
+    email: PatientDict.email,
+    telefone1: PatientDict.celular,
     telefone2: '',
     telefone3: '',
     observacoes: ''
