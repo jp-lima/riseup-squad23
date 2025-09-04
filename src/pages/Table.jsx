@@ -29,19 +29,19 @@ function Table( {setCurrentPage, setPatientID}) {
     console.log(e.target.value)
 
     if(value === 'verdetalhes'){
+      setPatientID(id);
       setCurrentPage('details-page-paciente')
     }
 
-    if(value === 'editar')
-    {setCurrentPage('edit-page-paciente')
-    setPatientID(id)
-      
-      
+    if(value === 'editar'){
+      setPatientID(id);
+      setCurrentPage('edit-page-paciente')
     }
     
     if(value === 'excluir'){
       console.log(`Excluir ${id}`)
       deletePatient(id)
+      
     }
 
   }

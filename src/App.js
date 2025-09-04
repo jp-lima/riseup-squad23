@@ -23,7 +23,7 @@ function App() {
   const [isSidebarActive, setIsSidebarActive] = useState(true);
   const [currentPage, setCurrentPage] = useState('dashboard');
 
-  const [patientID, setPatientID] = useState(0)
+  const [patientID, setPatientID] = useState(null)
 
 
 
@@ -55,11 +55,10 @@ const renderPageContent = () => {
     return <GalleryApp />;
   }
   else if(currentPage === 'edit-page-paciente'){
-    
     return <EditPage  id={patientID} />
   }
   else if(currentPage === 'details-page-paciente'){
-    return <Details/>
+    return <Details patientID={patientID} setCurrentPage={setCurrentPage} />;
   }
 
 
