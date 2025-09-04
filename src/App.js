@@ -11,17 +11,19 @@ import Table from "./pages/Table"; // <-- ADIÇÃO AQUI
 import DataTable from "./pages/DataTable";
 import Files from "./pages/files";
 import EmailApp from "./pages/EmailApp";
-import ChatApp from "./pages/ChatApp";
+//import ChatApp from "./pages/ChatApp";
 import GalleryApp from "./pages/GalleryApp";
 import FormLayout from './pages/FormLayout';
 import EditPage from './pages/EditPage';
-import PatientList from './components/patients/PatientList';
+import PatientForm from "./components/patients/PatientForm";  
 import Details from './pages/Details';
-
+//import DoctorEditPage from './components/doctors/DoctorEditPage';
+import DoctorTable from './pages/DoctorTable';
+import DoctorFormLayout from './pages/DoctorFormLayout';
 
 function App() {
   const [isSidebarActive, setIsSidebarActive] = useState(true);
-  const [currentPage, setCurrentPage] = useState('dashboard');
+  const [currentPage, setCurrentPage] = useState('table ');
 
   const [patientID, setPatientID] = useState(0)
 
@@ -36,8 +38,14 @@ const renderPageContent = () => {
   if (currentPage === 'form-layout') {
     return <FormLayout/>;
   } 
+  else if(currentPage === 'doctor-form-layout'){
+    return <DoctorFormLayout/>
+  }
   else if (currentPage === 'table') {
     return <Table setCurrentPage={setCurrentPage} setPatientID={setPatientID}/>;
+  }
+  else if(currentPage === 'doctor-table'){
+    return <DoctorTable setCurrentPage={setCurrentPage} setPatientID={setPatientID}/>
   }
   else if (currentPage === 'data-table') {
     return <DataTable />;
@@ -48,16 +56,18 @@ const renderPageContent = () => {
   else if (currentPage === 'email-app') {
     return <EmailApp />;
   }
-  else if (currentPage === 'chat-app') {
-    return <ChatApp />;
-  }
+  //else if (currentPage === 'chat-app') {
+  //  return <ChatApp />;
+  //}
   else if (currentPage === 'gallery-app') {
     return <GalleryApp />;
   }
   else if(currentPage === 'edit-page-paciente'){
-    
     return <EditPage  id={patientID} />
   }
+ // else if(currentPage === 'doctor-form-layout'){
+  //  return <DoctorEditPage  id={patientID} />
+  //}
   else if(currentPage === 'details-page-paciente'){
     return <Details/>
   }

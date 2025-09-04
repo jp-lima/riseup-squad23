@@ -90,6 +90,13 @@ function PatientForm({ onSave, onCancel, PatientDict }) {
       })
     }
 
+   else if(name.includes('cep')){
+    const digitsCep = String(value).replace(/\D/g, '').slice(0, 8);
+    setFormData({...formData,
+    [name]: digitsCep
+      })
+     }
+
     
 
     };
@@ -120,10 +127,11 @@ function PatientForm({ onSave, onCancel, PatientDict }) {
   };
 
   const handleSubmit = () => {
-    if (!formData.nome || !formData.cpf || !formData.genero || !formData.dataNascimento){
-      alert('Por favor, preencha Nome ,CPF, Gênero e data de nascimento.');
+    if (!formData.nome || !formData.cpf || !formData.genero || !formData.dataNascimento || !formData.email||!formData.telefone1){
+      alert('Por favor, preencha: Nome ,CPF, Gênero, Data de nascimento, telefone e Email.');
       return;
     }
+
     onSave(
     {nome: formData.nome,
   nomeSocial: formData.nomeSocial,
@@ -167,13 +175,13 @@ function PatientForm({ onSave, onCancel, PatientDict }) {
 
   return (
     <div className="card p-3">
-      <h3 className="mb-3 text-center">MedicoConnect</h3>
+      <h3 className="mb-3 text-center">MediConnect</h3>
 
       {/* ------------------ DADOS PESSOAIS ------------------ */}
       <h5 className="mb-3">Dados Pessoais</h5>
       <div className="row">
         <div className="col-md-6 mb-3">
-          <label>Nome:</label>
+          <label>Nome: *</label>
           <input type="text" className="form-control" name="nome" value={formData.nome} onChange={handleChange} />
         </div>
         <div className="col-md-6 mb-3">
@@ -181,11 +189,11 @@ function PatientForm({ onSave, onCancel, PatientDict }) {
           <input type="text" className="form-control" name="nomeSocial" value={formData.nomeSocial} onChange={handleChange} />
         </div>
         <div className="col-md-6 mb-3">
-          <label>Data de nascimento:</label>
+          <label>Data de nascimento: *</label>
           <input type="date" className="form-control" name="dataNascimento" value={formData.dataNascimento} onChange={handleChange} />
         </div>
         <div className="col-md-6 mb-3">
-          <label>Gênero:</label>
+          <label>Gênero: *</label>
           <select className="form-control" name="genero" value={formData.genero} onChange={handleChange}>
             <option value="">Selecione</option>
             <option value="Masculino">Masculino</option>
@@ -202,7 +210,7 @@ function PatientForm({ onSave, onCancel, PatientDict }) {
           <input type="text" className="form-control" name="numeroDocumento" value={formData.numeroDocumento} onChange={handleChange} />
         </div>
         <div className="col-md-6 mb-3">
-          <label>CPF:</label>
+          <label>CPF: *</label>
           <input type="text" className="form-control" name="cpf" value={formData.cpf} onChange={ handleChange} />
         </div>
         <div className="col-md-6 mb-3">
@@ -280,11 +288,11 @@ function PatientForm({ onSave, onCancel, PatientDict }) {
       <h5>Contato</h5>
       <div className="row">
         <div className="col-md-6 mb-3">
-          <label>Email:</label>
+          <label>Email: *</label>
           <input type="email" className="form-control" name="email" value={formData.email} onChange={handleChange} />
         </div>
         <div className="col-md-6 mb-3">
-          <label>Telefone:</label>
+          <label>Telefone: *</label>
           <input type="text" className="form-control" name="telefone1" value={formData.telefone1} onChange={handleChange} />
         </div>
         <div className="col-md-6 mb-3">
