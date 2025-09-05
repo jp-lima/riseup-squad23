@@ -6,8 +6,8 @@ import PatientForm from '../components/patients/PatientForm';
 
 function FormLayout( ) {
   // Este estado vai controlar qual "tela" mostrar: 'list' (lista) ou 'form' (formulário)
-  const [view, setView] = useState('list');
-  
+  const [view, setView] = useState('form');
+
   
   var myHeaders = new Headers();
   myHeaders.append("Content-Type", "application/json");
@@ -40,7 +40,7 @@ function FormLayout( ) {
   return (
     <>
       <div className="page-heading">
-        <h3>Gerenciamento de Pacientes</h3>
+        <h3>Cadastro de Pacientes</h3>
       </div>
       <div className="page-content">
         <section className="row">

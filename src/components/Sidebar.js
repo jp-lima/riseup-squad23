@@ -56,11 +56,7 @@ function Sidebar(props) {
                   props.setCurrentPage('dashboard');
                 }}
               >
-                <img
-                  src="/assets/images/logo/logo.png.png"
-                  alt="Logo"
-                  style={{ width: '120px', height: '40px' }}
-                />
+                <hi>MediConnect</hi>
               </a>
             </div>
             <div className="toggler">

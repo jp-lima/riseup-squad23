@@ -1,2 +1,0 @@
-# riseup-squad23
-
