@@ -26,6 +26,11 @@
     "name": "Lista de Médico",
     "icon": "table",
     "url": "doctor-table"
-  } 
+  }, 
+  {
+    "name": "Agendar consulta",
+    "icon": "table",
+    "url": "agendamento-page"
+  }
 
 ]

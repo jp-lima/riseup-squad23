@@ -14,7 +14,7 @@ import Details from './pages/Details';
 //import DoctorEditPage from './components/doctors/DoctorEditPage';
 import DoctorTable from './pages/DoctorTable';
 import DoctorFormLayout from './pages/DoctorFormLayout';
-
+import Agendamento from './pages/Agendamento'
 function App() {
   const [isSidebarActive, setIsSidebarActive] = useState(true);
   const [currentPage, setCurrentPage] = useState('table ');
@@ -59,11 +59,13 @@ const renderPageContent = () => {
   else if(currentPage === 'edit-page-paciente'){
     return <EditPage  id={patientID} />
   }
- // else if(currentPage === 'doctor-form-layout'){
-  //  return <DoctorEditPage  id={patientID} />
-  //}
+ 
   else if(currentPage === 'details-page-paciente'){
     return <Details patientID={patientID} setCurrentPage={setCurrentPage} />;
+  }
+  else if(currentPage === 'agendamento-page'){
+    return <Agendamento/>
+
   }
 
 
