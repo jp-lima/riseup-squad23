@@ -24,18 +24,22 @@ function TablePaciente({ setCurrentPage, setPatientID }) {
   const onChange = (e, id) => {
     let value = e.target.value;
 
+    if(value === 'verdetalhes'){
       setCurrentPage('details-page-paciente')
       setPatientID(id);
-    if(value === 'verdetalhes'){
-    }
-
+    } 
+      if(value === 'editar'){
       setCurrentPage('edit-page-paciente')
       setPatientID(id);
-    if(value === 'editar'){
-    }
-      deletePatient(id);
+    
+    
+      }
+     
+    
+      if (value === "excluir") {
+         deletePatient(id);
       console.log(`Excluir ${id}`);
-    if (value === "excluir") {
+    
 
     }
   };
