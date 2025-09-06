@@ -14,6 +14,7 @@ import Details from './pages/Details';
 //import DoctorEditPage from './components/doctors/DoctorEditPage';
 import DoctorTable from './pages/DoctorTable';
 import DoctorFormLayout from './pages/DoctorFormLayout';
+import LaudoManager from "./pages/LaudoManager";
 
 function App() {
   const [isSidebarActive, setIsSidebarActive] = useState(true);
@@ -35,6 +36,9 @@ const renderPageContent = () => {
   else if(currentPage === 'doctor-form-layout'){
     return <DoctorFormLayout/>
   }
+  else if (currentPage === 'laudo-manager') {
+  return <LaudoManager />;
+}
   else if (currentPage === 'table') {
     return <Table setCurrentPage={setCurrentPage} setPatientID={setPatientID}/>;
   }

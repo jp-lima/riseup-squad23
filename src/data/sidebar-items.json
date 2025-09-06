@@ -26,6 +26,12 @@
     "name": "Lista de Médico",
     "icon": "table",
     "url": "doctor-table"
-  } 
+  },
+  
+  {
+    "name": "Laudo do Paciente",
+    "icon": "table",
+    "url": "laudo-manager"
+  }
 
 ]
