@@ -1,20 +1,20 @@
 import React, { useState, useEffect } from 'react';
 import Sidebar from './components/Sidebar';
 import Header from './components/Header';
-import Table from "./pages/Table"; // <-- ADIÇÃO AQUI
-import DataTable from "./pages/DataTable";
-import Files from "./pages/files";
-import EmailApp from "./pages/EmailApp";
-//import ChatApp from "./pages/ChatApp";
-import GalleryApp from "./pages/GalleryApp";
+import Table from "./pages/Table"; 
+
+
 import FormLayout from './pages/FormLayout';
 import EditPage from './pages/EditPage';
-import PatientForm from "./components/patients/PatientForm";  
+
 import Details from './pages/Details';
-//import DoctorEditPage from './components/doctors/DoctorEditPage';
+
 import DoctorTable from './pages/DoctorTable';
 import DoctorFormLayout from './pages/DoctorFormLayout';
 import Agendamento from './pages/Agendamento'
+
+
+
 function App() {
   const [isSidebarActive, setIsSidebarActive] = useState(true);
   const [currentPage, setCurrentPage] = useState('table ');
@@ -41,21 +41,6 @@ const renderPageContent = () => {
   else if(currentPage === 'doctor-table'){
     return <DoctorTable setCurrentPage={setCurrentPage} setPatientID={setPatientID}/>
   }
-  else if (currentPage === 'data-table') {
-    return <DataTable />;
-  }
-  else if (currentPage === 'files') {
-    return <Files />;
-  }
-  else if (currentPage === 'email-app') {
-    return <EmailApp />;
-  }
-  //else if (currentPage === 'chat-app') {
-  //  return <ChatApp />;
-  //}
-  else if (currentPage === 'gallery-app') {
-    return <GalleryApp />;
-  }
   else if(currentPage === 'edit-page-paciente'){
     return <EditPage  id={patientID} />
   }
@@ -64,9 +49,9 @@ const renderPageContent = () => {
     return <Details patientID={patientID} setCurrentPage={setCurrentPage} />;
   }
   else if(currentPage === 'agendamento-page'){
-    return <Agendamento/>
-
+    return <Agendamento setCurrentPage={setCurrentPage} />
   }
+  
 
 
     // Dashboard por padrão
