@@ -1,26 +1,30 @@
 import React from 'react'
-
+import AgendamentosMes from './DadosConsultasMock'
 import dayjs from "dayjs"
 
-const TabelaAgendamentoMes = () => {
+const TabelaAgendamentoMes = ({ListarDiasdoMes}) => {
+
+  const agendamentosMes = [0,1,2,3,4,5]
+
+  
+
+
 
     const dataHoje = dayjs()
     const AnoAtual = dataHoje.year()
 
-    const  mes = dataHoje.getMonth()
+    const mes = dataHoje.month() + 1
 
-    console.log(AnoAtual)
+    let ListaDiasDatas = ListarDiasdoMes(AnoAtual, mes)
 
-    //Domingo = 0
-    //Segunda =  1
-    //terça = 2
-    //quarta = 3
-    //quinta = 4
-    //sexta = 5
-    //Sabado = 6
+    console.log(ListaDiasDatas)
 
-
-
+   let segundas = ListaDiasDatas[0];
+   let tercas = ListaDiasDatas[1];
+   let quartas = ListaDiasDatas[2];
+   let quintas = ListaDiasDatas[3];
+   let sextas = ListaDiasDatas[4]
+  
   return (
     <div>
         <table>
@@ -32,6 +36,16 @@ const TabelaAgendamentoMes = () => {
                 <th>Sex</th>
             </tr>
 
+            {agendamentosMes.map((semana, index) => (
+              
+              <tr key={semana}>
+                <td>{segundas[semana]}</td>
+                <td>{tercas[semana]}</td>
+                <td>{quartas[semana]}</td>
+                <td>{quintas[semana]}</td>
+                <td>{sextas[semana]}</td>                
+              </tr>
+            ))}
 
 
         </table>

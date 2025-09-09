@@ -9,6 +9,47 @@ import dayjs from 'dayjs'
 
 const Agendamento = ( {setCurrentPage }) => {
 
+  
+    const ListarDiasdoMes = (ano, mes) => {
+      let segundas = []; let tercas = []; let quartas = []; let quintas = []; let sextas = []
+
+      
+      const base = dayjs(`${ano}-${mes}-01`)
+  
+      const DiasnoMes= base.daysInMonth()
+      for(let d = 1; d <= DiasnoMes; d++){
+        console.log(d)
+        const data = dayjs(`${ano}--${mes}--${d}`)
+  
+        const dia = data.format('dddd')
+        console.log(dia)
+  
+        switch(dia){
+          case'Monday':
+          segundas.push(d)
+          break
+          
+          case'Tuesday':
+          tercas.push(d)
+          break
+          
+          case'Wednesday':
+          quartas.push(d)
+          break
+  
+          case'Thursday':
+          quintas.push(d)
+          break
+  
+          case'Friday':
+          sextas.push(d)
+        }}
+
+        let ListaDiasDatas = [segundas,tercas, quartas, quintas,sextas]
+      
+      return ListaDiasDatas
+      }
+
   const [tabela, setTabela] = useState('diario')
   const [PageNovaConsulta, setPageConsulta] = useState(true)
 
@@ -100,7 +141,7 @@ const Agendamento = ( {setCurrentPage }) => {
         }
 
         {tabela === 'mensal' && (
-          <TabelaAgendamentoMes/>
+          <TabelaAgendamentoMes ListarDiasdoMes={ListarDiasdoMes}/>
         )}
 
 
