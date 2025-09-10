@@ -70,7 +70,7 @@ function PatientForm({ onSave, onCancel, PatientDict }) {
     numeroMatricula: '',
     validadeCarteira: '',
     validadeIndeterminada: false,
-    pacienteVip: false, // NOVO CAMPO ADICIONADO
+    pacienteVip: false, 
 
     // ANEXO
     anexos: null,
@@ -202,7 +202,7 @@ function PatientForm({ onSave, onCancel, PatientDict }) {
         numeroMatricula: formData.numeroMatricula,
         validadeCarteira: formData.validadeCarteira,
         validadeIndeterminada: formData.validadeIndeterminada,
-        pacienteVip: formData.pacienteVip, // Adicionando o novo campo
+        pacienteVip: formData.pacienteVip, 
       },
     });
   };
@@ -212,7 +212,7 @@ function PatientForm({ onSave, onCancel, PatientDict }) {
       <h3 className="mb-3 text-center">MedicoConnect</h3>
 
       {/* DADOS PESSOAIS */}
-      <div className="mb-5"> {/* Aumentado para mb-5 para mais separação */}
+      <div className="mb-5"> 
         <h5 className="fs-4 mb-0 cursor-pointer d-flex justify-content-between align-items-center" onClick={() => handleToggleCollapse('dadosPessoais')}>
           Dados Pessoais
           <span className="fs-5">
@@ -381,7 +381,7 @@ function PatientForm({ onSave, onCancel, PatientDict }) {
       </div>
       
       {/* INFORMAÇÕES MÉDICAS */}
-      <div className="mb-5"> {/* Aumentado para mb-5 para mais separação */}
+      <div className="mb-5"> 
         <h5 className="fs-4 mb-0 cursor-pointer d-flex justify-content-between align-items-center" onClick={() => handleToggleCollapse('infoMedicas')}>
           Informações Médicas
           <span className="fs-5">
@@ -425,7 +425,7 @@ function PatientForm({ onSave, onCancel, PatientDict }) {
       </div>
 
       {/* INFORMAÇÕES DE CONVÊNIO */}
-      <div className="mb-5"> {/* Aumentado para mb-5 para mais separação */}
+      <div className="mb-5"> 
         <h5 className="fs-4 mb-0 cursor-pointer d-flex justify-content-between align-items-center" onClick={() => handleToggleCollapse('infoConvenio')}>
           Informações de convênio
           <span className="fs-5">
@@ -464,7 +464,7 @@ function PatientForm({ onSave, onCancel, PatientDict }) {
                 </label>
               </div>
             </div>
-            {/* NOVO CAMPO: PACIENTE VIP */}
+            {/* PACIENTE VIP */}
             <div className="col-md-12 mb-3 mt-3">
               <div className="form-check">
                 <input className="form-check-input" type="checkbox" name="pacienteVip" checked={formData.pacienteVip} onChange={handleChange} id="pacienteVip" />
@@ -478,7 +478,7 @@ function PatientForm({ onSave, onCancel, PatientDict }) {
       </div>
 
       {/* ENDEREÇO */}
-      <div className="mb-5"> {/* Aumentado para mb-5 para mais separação */}
+      <div className="mb-5"> 
         <h5 className="fs-4 mb-0 cursor-pointer d-flex justify-content-between align-items-center" onClick={() => handleToggleCollapse('endereco')}>
           Endereço
           <span className="fs-5">
@@ -520,7 +520,7 @@ function PatientForm({ onSave, onCancel, PatientDict }) {
       </div>
 
       {/* CONTATO */}
-      <div className="mb-5"> {/* Aumentado para mb-5 para mais separação */}
+      <div className="mb-5"> 
         <h5 className="fs-4 mb-0 cursor-pointer d-flex justify-content-between align-items-center" onClick={() => handleToggleCollapse('contato')}>
           Contato
           <span className="fs-5">
