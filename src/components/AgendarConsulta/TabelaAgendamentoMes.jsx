@@ -1,12 +1,11 @@
 import React from 'react'
 import AgendamentosMes from './DadosConsultasMock'
 import dayjs from "dayjs"
-
+import CardConsulta from './CardConsulta'
 const TabelaAgendamentoMes = ({ListarDiasdoMes}) => {
 
   const agendamentosMes = [0,1,2,3,4,5]
 
-  
 
 
 
@@ -15,9 +14,8 @@ const TabelaAgendamentoMes = ({ListarDiasdoMes}) => {
 
     const mes = dataHoje.month() + 1
 
-    let ListaDiasDatas = ListarDiasdoMes(AnoAtual, mes)
+  let ListaDiasDatas = ListarDiasdoMes(AnoAtual, mes)
 
-    console.log(ListaDiasDatas)
 
    let segundas = ListaDiasDatas[0];
    let tercas = ListaDiasDatas[1];
@@ -36,14 +34,80 @@ const TabelaAgendamentoMes = ({ListarDiasdoMes}) => {
                 <th>Sex</th>
             </tr>
 
-            {agendamentosMes.map((semana, index) => (
+            {Object.entries(AgendamentosMes).map(([semanas, dias], index) => (
               
-              <tr key={semana}>
-                <td>{segundas[semana]}</td>
-                <td>{tercas[semana]}</td>
-                <td>{quartas[semana]}</td>
-                <td>{quintas[semana]}</td>
-                <td>{sextas[semana]}</td>                
+              <tr key={index}>
+                <td>
+                  <div>
+                  {segundas[index]}
+
+                  <div>
+                    {dias.segunda.map((consulta) => (
+                      <CardConsulta DadosConsulta={consulta} />
+                    ) )}
+
+                  </div> 
+
+                  </div>
+                </td>
+                
+                <td>
+                 
+                  <div>
+                    {tercas[index]}
+
+                    <div>
+                        {dias.terca.map((consulta) => (
+                          <CardConsulta DadosConsulta={consulta} />
+                        ) )}
+
+                    </div> 
+
+                  </div>
+                </td>
+
+                <td>
+                
+                  <div>
+                  {quartas[index]}
+
+                  <div>
+                    {dias.quarta.map((consulta) => (
+                      <CardConsulta DadosConsulta={consulta} />
+                    ) )}
+
+                  </div> 
+
+                  </div>
+                </td>
+                <td>
+                
+                  <div>
+                  {quintas[index]}
+
+                  <div>
+                    {dias.quinta.map((consulta) => (
+                      <CardConsulta DadosConsulta={consulta} />
+                    ) )}
+
+                  </div> 
+
+                  </div>
+                </td>
+                <td>
+                
+                  <div>
+                  {sextas[index]}
+
+                  <div>
+                    {dias.sexta.map((consulta) => (
+                      <CardConsulta DadosConsulta={consulta} />
+                    ) )}
+
+                  </div> 
+
+                  </div>
+                </td>                
               </tr>
             ))}
 

@@ -1,8 +1,14 @@
 import React from 'react'
+import CardConsulta from './CardConsulta'
+import AgendamentosMes from './DadosConsultasMock'
 
-const TabelaAgendamentoDia = ({agendamentos, handleClickAgendamento}) => {
+const TabelaAgendamentoDia = ({handleClickAgendamento}) => {
 
+  let agendamentosDessaSemana = AgendamentosMes.semana1
 
+  let agendamentos = agendamentosDessaSemana.segunda
+
+  console.log(agendamentos)
 
   return (
    <div>
@@ -22,12 +28,7 @@ const TabelaAgendamentoDia = ({agendamentos, handleClickAgendamento}) => {
         <td>
           
           <div onClick={() => handleClickAgendamento(agendamento)} >
-           <p>{agendamento.medico}</p>
-           <p>{agendamento.paciente}</p>
-           <p>{agendamento.status}</p>
-           <p>www</p>
-           
-
+          <CardConsulta DadosConsulta={agendamento} />
           </div>
 
         </td>

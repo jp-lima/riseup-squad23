@@ -1,11 +1,13 @@
 import React from 'react'
 import Agendamento from '../../pages/Agendamento'
 import AgendamentosMes from './DadosConsultasMock'
+import CardConsulta from './CardConsulta'
 const TabelaAgendamentoSemana = () => {
 
   let AgendamentosDesseMes = AgendamentosMes
 
   let AgendamentoSemana = AgendamentosDesseMes.semana1
+
 
   let AgendamentosdeSegunda = AgendamentoSemana.segunda
   let AgendamentosdeTerca = AgendamentoSemana.terca
@@ -13,12 +15,13 @@ const TabelaAgendamentoSemana = () => {
   let AgendamentosdeQuinta = AgendamentoSemana.quinta
   let AgendamentosdeSexta = AgendamentoSemana.sexta
 
-  
+
   return (
     <div>
 
     <table>
       <tr>
+        <th></th>
         <th>Segunda</th>
         <th>Terça</th>
         <th>Quarta</th>
@@ -26,13 +29,19 @@ const TabelaAgendamentoSemana = () => {
         <th>Sexta</th>
       </tr>
 
-      {AgendamentosdeSegunda.map((horario, index) => (
+
+      {AgendamentosdeSegunda.map((consulta, index) => (
 
         <tr key={index}>
-          <td>{horario}</td>
-          <td>{index}</td>
+          <td>{consulta.horario}</td>
+          <td> <CardConsulta DadosConsulta={AgendamentosdeSegunda[index]} /> </td>
+          <td> <CardConsulta DadosConsulta={AgendamentosdeTerca[index]} />   </td>
+          <td> <CardConsulta DadosConsulta={AgendamentosdeQuarta[index]} /> </td>
+          <td><CardConsulta DadosConsulta={AgendamentosdeQuinta[index]} /></td>
+          <td><CardConsulta DadosConsulta={AgendamentosdeSexta[index]} /></td>
         </tr>
       ))}
+
 
     </table>
 

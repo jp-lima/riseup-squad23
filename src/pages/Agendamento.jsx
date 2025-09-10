@@ -18,11 +18,10 @@ const Agendamento = ( {setCurrentPage }) => {
   
       const DiasnoMes= base.daysInMonth()
       for(let d = 1; d <= DiasnoMes; d++){
-        console.log(d)
+        
         const data = dayjs(`${ano}--${mes}--${d}`)
   
         const dia = data.format('dddd')
-        console.log(dia)
   
         switch(dia){
           case'Monday':
@@ -51,21 +50,21 @@ const Agendamento = ( {setCurrentPage }) => {
       }
 
   const [tabela, setTabela] = useState('diario')
-  const [PageNovaConsulta, setPageConsulta] = useState(true)
+  const [PageNovaConsulta, setPageConsulta] = useState(false)
 
   const handleClickAgendamento = (agendamento) => {
   
-    if(agendamento.status !== 'vazio'){alert('tem')}
+    if(agendamento.motivo !== 'vazio'){alert('tem')}
 
     else{
-      setPageConsulta(false)
+      setPageConsulta(true)
       
     }
 
   }
 
   const handleClickCancel = () => {
-    setPageConsulta(true)
+    setPageConsulta(false)
   }
 
   let agendamentos = [
@@ -88,7 +87,7 @@ const Agendamento = ( {setCurrentPage }) => {
   <div>
     <h1>Agendar nova consulta</h1>
 
-  {PageNovaConsulta? (
+  {!PageNovaConsulta? (
     
     <div>
       
@@ -130,7 +129,7 @@ const Agendamento = ( {setCurrentPage }) => {
 
         {tabela === "diario" && (
           <TabelaAgendamentoDia
-            agendamentos={agendamentos}
+            
             handleClickAgendamento={handleClickAgendamento}
           />
         )}
