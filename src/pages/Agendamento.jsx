@@ -7,7 +7,7 @@ import FormNovaConsulta from '../components/AgendarConsulta/FormNovaConsulta';
 import { useState, useEffect } from 'react';
 import dayjs from 'dayjs'
 
-const Agendamento = ( {setCurrentPage }) => {
+const Agendamento = () => {
 
   
     const ListarDiasdoMes = (ano, mes) => {
@@ -50,7 +50,7 @@ const Agendamento = ( {setCurrentPage }) => {
       }
 
   const [tabela, setTabela] = useState('diario')
-  const [PageNovaConsulta, setPageConsulta] = useState(false)
+  const [PageNovaConsulta, setPageConsulta] = useState(true)
 
   const handleClickAgendamento = (agendamento) => {
   
