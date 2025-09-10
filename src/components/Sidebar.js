@@ -48,12 +48,12 @@ function Sidebar(props) {
         <div className="sidebar-header">
           <div className="d-flex justify-content-between">
             <div className="logo">
-              {/* Logo volta pro Dashboard */}
+              {/* Logo volta pro Início */}
               <a
                 href="#"
                 onClick={(e) => {
                   e.preventDefault();
-                  props.setCurrentPage('dashboard');
+                  props.setCurrentPage('Inicio');
                 }}
               >
                 <hi>MediConnect</hi>
