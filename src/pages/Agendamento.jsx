@@ -6,6 +6,7 @@ import TabelaAgendamentoMes from '../components/AgendarConsulta/TabelaAgendament
 import FormNovaConsulta from '../components/AgendarConsulta/FormNovaConsulta';
 import { useState, useEffect } from 'react';
 import dayjs from 'dayjs'
+import "./style/Agendamento.css";
 
 const Agendamento = () => {
 
@@ -19,7 +20,7 @@ const Agendamento = () => {
       const DiasnoMes= base.daysInMonth()
       for(let d = 1; d <= DiasnoMes; d++){
         
-        const data = dayjs(`${ano}--${mes}--${d}`)
+        const data = dayjs(`${ano}-${mes}-${d}`)
   
         const dia = data.format('dddd')
   
@@ -45,41 +46,26 @@ const Agendamento = () => {
         }}
 
         let ListaDiasDatas = [segundas,tercas, quartas, quintas,sextas]
+        console.log('dentro da função', ListaDiasDatas)
       
       return ListaDiasDatas
       }
 
   const [tabela, setTabela] = useState('diario')
-  const [PageNovaConsulta, setPageConsulta] = useState(true)
+  const [PageNovaConsulta, setPageConsulta] = useState(false)
 
   const handleClickAgendamento = (agendamento) => {
   
-    if(agendamento.motivo !== 'vazio'){alert('tem')}
+    if(agendamento.status !== 'vazio')return
 
     else{
       setPageConsulta(true)
-      
     }
-
   }
 
   const handleClickCancel = () => {
     setPageConsulta(false)
   }
-
-  let agendamentos = [
-    { horario: '07:00', medico: 'Rogerio Cena', paciente: 'Caio Miguel', status: 'marcado', motivo:'Consulta de Rotina' },
-    { horario: '07:10', satus:'vazio' },
-    { horario: '07:20', medico: 'Rogerio Cena', paciente: 'Ana Paula', status: 'cancelado', motivo:'Consulta de Rotina' },
-    { horario: '07:30', medico: 'Rogerio Cena', paciente: 'Bruno Lima', status: 'atendido', motivo:'Consulta de Rotina' },
-    { horario: '07:40', status:'vazio'  },
-    { horario: '07:50', medico: 'Rogerio Cena', paciente: 'Felipe Duarte', status: 'remarcado', motivo:'Consulta de Rotina' },
-    { horario: '08:00', medico: 'Rogerio Cena', paciente: 'Carolina Alves', status: 'marcado', motivo:'2 Exames' },
-    { horario: '08:10', medico: 'Rogerio Cena', paciente: 'Ricardo Gomes', status: 'em andamento', motivo:'retorno' },
-    { horario: '08:20', medico: 'Rogerio Cena', paciente: 'Tatiane Ramos', status: 'marcado', motivo: '' },
-    { horario: '08:30', medico: 'Rogerio Cena', paciente: 'Daniel Oliveira', status: 'atendido', motivo: '' }
-  ]
-
 
 
 
@@ -89,62 +75,73 @@ const Agendamento = () => {
 
   {!PageNovaConsulta? (
     
-    <div>
+    <div className='atendimento-eprocura'>
+
+      <div className='busca-atendimento'>
+        <div className="">
+          <i className="fa-solid fa-calendar-day"></i>
+          <input type="text" placeholder="Buscar atendimento" />
+        </div>
+
+        <div>
+          <select>
+            <option value="" disabled selected>Agendar</option>
+            <option value="">Atendimento</option>
+            <option value="">Sessões</option>
+            <option value="">Urgência</option>
+          </select>
+        </div>
+      </div>
       
 
-      <div>
+      <div className='unidade-selecionarprofissional'>
         <select>
+          <option value="" disabled selected >Unidade</option>
           <option value="">Unidade Central</option>
           <option value="">Unidade Zona Norte</option>
           <option value="">Unidade Zona Oeste</option>
         </select>
+
+        <input type="text" placeholder='Selecionar profissional' />
+
       </div>
 
-      <div className="input-container">
-        <i className="fa-solid fa-calendar-day"></i>
-        <input type="text" placeholder="Buscar atendimento" />
-      </div>
-
+    <div className='diadia'>
       <div>
-        <select>
-          <option value="">Atendimento</option>
-          <option value="">Sessões</option>
-          <option value="">Urgência</option>
-        </select>
-      </div>
-
-      <div>
-        <button className="btn-buscar" onClick={() => setTabela("diario")}>
+        <button className={`btn-selecionar-tabeladia ${tabela === "diario" ? "ativo" : ""}`}
+        
+        onClick={() => setTabela("diario")}>
           <i className="fa-solid fa-calendar-day"></i>
-          dia
+          Dia
         </button>
-        <button className="btn-buscar" onClick={() => setTabela("semanal")}>
+        <button className={`btn-selecionar-tabelasemana ${tabela === 'semanal' ? 'ativo': ""}`} onClick={() => setTabela("semanal")}>
           <i className="fa-solid fa-calendar-day"></i>
-          semana
+          Semana
         </button>
-        <button className="btn-buscar" onClick={() => setTabela("mensal")}>
+        <button className={`btn-selecionar-tabelames ${tabela === 'mensal' ? 'ativo':''}`} onClick={() => setTabela("mensal")}>
           <i className="fa-solid fa-calendar-day"></i>
-          mes
+          Mês
         </button>
 
         {tabela === "diario" && (
           <TabelaAgendamentoDia
-            
             handleClickAgendamento={handleClickAgendamento}
           />
         )}
 
         {tabela === 'semanal' && 
           <TabelaAgendamentoSemana/>
-
         }
 
         {tabela === 'mensal' && (
-          <TabelaAgendamentoMes ListarDiasdoMes={ListarDiasdoMes}/>
+          <TabelaAgendamentoMes 
+            ListarDiasdoMes={ListarDiasdoMes}
+            aplicarCores={true}   // 🔹 Ativa a lógica de cores só no mensal
+          />
         )}
 
-
       </div>
+       </div>
     </div>
   ) : (
 

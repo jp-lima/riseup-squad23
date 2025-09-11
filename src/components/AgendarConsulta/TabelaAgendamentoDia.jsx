@@ -1,6 +1,7 @@
 import React from 'react'
 import CardConsulta from './CardConsulta'
 import AgendamentosMes from './DadosConsultasMock'
+import "./styleTabelas/tabeladia.css";
 
 const TabelaAgendamentoDia = ({handleClickAgendamento}) => {
 
@@ -12,11 +13,11 @@ const TabelaAgendamentoDia = ({handleClickAgendamento}) => {
 
   return (
    <div>
-  <table border="2">
+  <table className='tabeladiaria'>
     <thead>
       <tr>
-        <th>Horário</th>
-        <th>Paciente</th>
+        <th></th>
+        <th>{agendamentos.medico}</th>
       </tr>
     </thead>
 
@@ -24,8 +25,8 @@ const TabelaAgendamentoDia = ({handleClickAgendamento}) => {
 
     {agendamentos.map((agendamento) => (
       <tr key={agendamento.id} border='2' >
-        <td>{agendamento.horario}</td>
-        <td>
+        <td ><p>{agendamento.horario}</p></td>
+        <td className='mostrar-horario'>
           
           <div onClick={() => handleClickAgendamento(agendamento)} >
           <CardConsulta DadosConsulta={agendamento} />
@@ -34,10 +35,7 @@ const TabelaAgendamentoDia = ({handleClickAgendamento}) => {
         </td>
       </tr>
 
-
-
     ))}
-
 
 
     </tbody>

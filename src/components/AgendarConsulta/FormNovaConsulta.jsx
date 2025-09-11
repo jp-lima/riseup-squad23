@@ -1,5 +1,6 @@
 import React from "react";
 import InputMask from "react-input-mask";
+import "../Estilo/styleagendamentos.css";
 
 const FormNovaConsulta = ({ onCancel }) => {
   const handleSubmit = (e) => {
@@ -8,63 +9,52 @@ const FormNovaConsulta = ({ onCancel }) => {
   };
 
   return (
-    <div>
-      <h1>Novo Agendamento</h1>
+    <div className="form-container">
+      
 
-      <form onSubmit={handleSubmit}>
-        <h2>Informações do paciente</h2>
+      <form className="form-agendamento" onSubmit={handleSubmit}>
+        <h2 className="section-title">Informações do paciente</h2>
 
         <label>Nome *</label>
         <input type="text" name="nome" placeholder="Insira o nome do paciente" required />
-        <br></br>
 
         <label>CPF do paciente</label>
         <InputMask mask="999.999.999-99" placeholder="000.000.000-00">
           {(inputProps) => <input {...inputProps} type="text" name="cpf" />}
         </InputMask>
-        <br></br>
 
         <label>RG</label>
         <input type="text" name="rg" placeholder="Insira o nº do RG" maxLength={9} />
-        <br></br>
 
         <label>Data de nascimento *</label>
         <input type="date" name="dataNascimento" required />
-        <br></br>
 
         <label>Telefone</label>
         <InputMask mask="(99) 99999-9999" placeholder="(99) 99999-9999">
           {(inputProps) => <input {...inputProps} type="tel" name="telefone" />}
         </InputMask>
-        <br />
 
         <label>E-mail</label>
         <input type="email" name="email" placeholder="Email" />
-        <br></br>
 
         <label>Convênio</label>
         <select name="convenio">
           <option value="particular">Particular</option>
           <option value="publico">Público</option>
         </select>
-        <br></br>
-
 
         <label>Matrícula</label>
         <input type="text" name="matricula" placeholder="000000000" />
-        <br></br>
 
         <label>Validade</label>
         <InputMask mask="99/99/9999" placeholder="00/00/0000">
-        {(inputProps) => <input {...inputProps} type="text" name="validade" />}
+          {(inputProps) => <input {...inputProps} type="text" name="validade" />}
         </InputMask>
 
-        <br></br>
+        <h3 className="section-subtitle">Informações adicionais</h3>
+        <button type="button" className="btn-secondary">Documentos e anexos</button>
 
-        <h3>Informações adicionais</h3>
-        <button type="button">Documentos e anexos</button>
-
-        <h2>Informações do atendimento</h2>
+        <h2 className="section-title">Informações do atendimento</h2>
 
         <label>Nome do profissional *</label>
         <input type="text" name="profissional" required />
@@ -105,15 +95,18 @@ const FormNovaConsulta = ({ onCancel }) => {
           <input type="checkbox" name="imprimirEtiqueta" /> Imprimir na Etiqueta / Pulseira
         </label>
 
-        <h3>Acessibilidade</h3>
-        <button type="button"></button>
-        <button type="button"></button>
-        <button type="button"></button>
-        <button type="button"></button>
+        <h3 className="section-subtitle">Acessibilidade</h3>
+        <div className="btn-group">
+          <button type="button"></button>
+          <button type="button"></button>
+          <button type="button"></button>
+          <button type="button"></button>
+        </div>
 
-        <br /><br />
-        <button type="submit">Salvar agendamento</button>
-        <button type="button" onClick={onCancel}>Cancelar</button>
+        <div className="form-actions">
+          <button type="submit" className="btn-primary">Salvar agendamento</button>
+          <button type="button" className="btn-cancel" onClick={onCancel}>Cancelar</button>
+        </div>
       </form>
     </div>
   );

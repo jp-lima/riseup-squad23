@@ -2,6 +2,8 @@ import React from 'react'
 import Agendamento from '../../pages/Agendamento'
 import AgendamentosMes from './DadosConsultasMock'
 import CardConsulta from './CardConsulta'
+import "./styleTabelas/tabelasemana.css";
+
 const TabelaAgendamentoSemana = () => {
 
   let AgendamentosDesseMes = AgendamentosMes
@@ -17,9 +19,9 @@ const TabelaAgendamentoSemana = () => {
 
 
   return (
-    <div>
+    <div >
 
-    <table>
+    <table className='tabelasemanal'>
       <tr>
         <th></th>
         <th>Segunda</th>
@@ -34,7 +36,7 @@ const TabelaAgendamentoSemana = () => {
 
         <tr key={index}>
           <td>{consulta.horario}</td>
-          <td> <CardConsulta DadosConsulta={AgendamentosdeSegunda[index]} /> </td>
+          <td className='coluna-tipo1'> <CardConsulta DadosConsulta={AgendamentosdeSegunda[index]} /> </td>
           <td> <CardConsulta DadosConsulta={AgendamentosdeTerca[index]} />   </td>
           <td> <CardConsulta DadosConsulta={AgendamentosdeQuarta[index]} /> </td>
           <td><CardConsulta DadosConsulta={AgendamentosdeQuinta[index]} /></td>
