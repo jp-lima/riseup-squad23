@@ -206,7 +206,7 @@ function PatientForm({ onSave, onCancel, PatientDict }) {
 
   return (
     <div className="card p-3">
-      <h3 className="mb-4 text-center" style={{ fontSize: '2.5rem' }}>MedicoConnect</h3>
+      <h3 className="mb-4 text-center" style={{ fontSize: '2.5rem' }}>MediConnect</h3>
 
       {/* DADOS PESSOAIS */}
       <div className="mb-5 p-4 border rounded shadow-sm">
