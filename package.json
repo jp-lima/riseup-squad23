@@ -15,6 +15,7 @@
     "bootstrap-icons": "^1.13.1",
     "dayjs": "^1.11.18",
     "flatpickr": "^4.6.13",
+    "lucide-react": "^0.543.0",
     "perfect-scrollbar": "^1.5.6",
     "quill": "^2.0.3",
     "rater-js": "^1.0.1",
@@ -23,6 +24,7 @@
     "react-bootstrap": "^2.10.10",
     "react-dom": "^18.2.0",
     "react-flatpickr": "^4.0.11",
+    "react-icons": "^5.5.0",
     "react-input-mask": "^2.0.4",
     "react-quill": "^2.0.0",
     "react-scripts": "5.0.1",
@@ -56,7 +58,10 @@
     ]
   },
   "devDependencies": {
+    "autoprefixer": "^10.4.21",
+    "postcss": "^8.5.6",
     "sass": "^1.91.0",
-    "sass-loader": "^16.0.5"
+    "sass-loader": "^16.0.5",
+    "tailwindcss": "^4.1.13"
   }
 }

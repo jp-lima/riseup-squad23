@@ -5,6 +5,12 @@
   },
 
   {
+    "name":"Início",
+    "url": "Inicio",
+    "icon": "house"
+  },
+
+  {
     "name": "Cadastro de Pacientes",
     "url": "form-layout",
     "icon": "file-earmark-medical-fill"
@@ -30,7 +36,7 @@
   {
     "name": "Agendar consulta",
     "icon": "table",
-    "url": "agendamento-page"
+    "url": "agendamento"
   }
 
 ]

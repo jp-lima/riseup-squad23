@@ -1,9 +1,9 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import Sidebar from './components/Sidebar';
 import Header from './components/Header';
 import Table from "./pages/Table"; 
 
-
+import Inicio from './pages/Inicio';
 import FormLayout from './pages/FormLayout';
 import EditPage from './pages/EditPage';
 
@@ -17,65 +17,34 @@ import Agendamento from './pages/Agendamento'
 
 function App() {
   const [isSidebarActive, setIsSidebarActive] = useState(true);
-  const [currentPage, setCurrentPage] = useState('table ');
-
-  const [patientID, setPatientID] = useState(null)
-
-
-
+  const [currentPage, setCurrentPage] = useState('Inicio');
+  const [patientID, setPatientID] = useState(null);
 
   const toggleSidebar = () => {
     setIsSidebarActive(!isSidebarActive);
   };
 
-const renderPageContent = () => {
-  if (currentPage === 'form-layout') {
-    return <FormLayout/>;
-  } 
-  else if(currentPage === 'doctor-form-layout'){
-    return <DoctorFormLayout/>
-  }
-  else if (currentPage === 'table') {
-    return <Table setCurrentPage={setCurrentPage} setPatientID={setPatientID}/>;
-  }
-  else if(currentPage === 'doctor-table'){
-    return <DoctorTable setCurrentPage={setCurrentPage} setPatientID={setPatientID}/>
-  }
-  else if(currentPage === 'edit-page-paciente'){
-    return <EditPage  id={patientID} />
-  }
- 
-  else if(currentPage === 'details-page-paciente'){
-    return <Details patientID={patientID} setCurrentPage={setCurrentPage} />;
-  }
-  else if(currentPage === 'agendamento-page'){
-    return <Agendamento setCurrentPage={setCurrentPage} />
-  }
-  
-
-
-    // Dashboard por padrão
-    return (
-      <>
-        <div className="page-heading">
-          <h3>Profile Statistics</h3>
-        </div>
-        <div className="page-content">
-          <section className="row">
-            <div className="col-12 col-lg-9">
-              <div className="row">
-                
-                <div className="col-12 col-md-6 col-lg-8">
-                </div>
-              </div>
-            </div>
-            <div className="col-12 col-lg-3">
-             
-            </div>
-          </section>
-        </div>
-      </>
-    );
+  const renderPageContent = () => {
+    switch (currentPage) {
+      case 'Inicio':
+        return <Inicio setCurrentPage={setCurrentPage} />;
+      case 'agendamento':
+        return <Agendamento/>;
+      case 'form-layout':
+        return <FormLayout />;
+      case 'doctor-form-layout':
+        return <DoctorFormLayout />;
+      case 'table':
+        return <Table setCurrentPage={setCurrentPage} setPatientID={setPatientID} />;
+      case 'doctor-table':
+        return <DoctorTable setCurrentPage={setCurrentPage} setPatientID={setPatientID} />;
+      case 'details-page-paciente':
+        return <Details patientID={patientID} setCurrentPage={setCurrentPage} />;
+      case 'edit-page-paciente':
+        return <EditPage id={patientID} />;
+      default:
+        return <Inicio setCurrentPage={setCurrentPage} />;
+    }
   };
 
   return (
