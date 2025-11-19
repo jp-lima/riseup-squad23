@@ -1,0 +1,21 @@
+[
+{
+  "name": "Seus Agendamentos",
+  "icon": "calendar",
+  "url": "/medico/agendamento"
+},
+
+ {
+    "name": "Relatórios",
+    "icon": "file-earmark-text-fill",
+    "url": "/medico/relatorios"
+  },
+
+   {
+    "name": "Chat com pacientes",
+    "icon": "chat-dots-fill",
+    "url": "/medico/chat"
+  }
+
+
+]

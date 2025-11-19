@@ -1,0 +1,75 @@
+
+.container-perfis-toggle {
+  display: flex;
+  flex-direction: column;
+  max-width: 300px;
+  background-color: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.toggle-button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 20px;
+  cursor: pointer;
+  background-color: #f0f0f0; 
+  border-radius: 8px;
+  transition: background-color 0.2s;
+  outline: none;
+}
+
+.toggle-button:hover {
+  background-color: #e0e0e0;
+}
+
+.acesso-text {
+  font-size: 1.1em;
+  font-weight: 600;
+  color: #333;
+  margin: 0;
+}
+
+
+.perfil-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 20px 20px 20px;
+  border-top: 1px solid #eee;
+}
+
+.perfil-item {
+  padding: 10px 15px;
+  background-color: #007bff;
+  color: white;
+  border-radius: 4px;
+  cursor: pointer;
+  text-align: center;
+  font-weight: 500;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  outline: none;
+}
+
+.perfil-item:hover {
+  background-color: #0056b3;
+  transform: translateY(-1px);
+}
+
+.perfil-item:focus {
+  box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.5);
+}
+
+.perfil-item:active {
+  background-color: #004085;
+  transform: translateY(0);
+}
+
+.no-profiles {
+    padding: 10px;
+    text-align: center;
+    color: #888;
+    font-style: italic;
+}

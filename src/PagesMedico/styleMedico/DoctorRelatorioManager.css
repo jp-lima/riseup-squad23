@@ -1,0 +1,31 @@
+.contador-relatorios {
+  background-color: #1e3a8a;
+  color: white;
+  font-weight: bold;
+  font-size: 14px;
+  padding: 8px 12px;
+  border-radius: 4px;
+  display: inline-block;
+}
+
+.btn-ver-detalhes {
+  background-color: #E6F2FF;
+  color: #004085;
+  border: none;
+}
+
+.btn-ver-detalhes:hover {
+  background-color: #cce5ff;
+  color: #004085;
+}
+
+.btn-editar {
+  background-color: #FFF3CD;
+  color: #856404;
+  border: none;
+}
+
+.btn-editar:hover {
+  background-color: #ffeaa7;
+  color: #856404;
+}

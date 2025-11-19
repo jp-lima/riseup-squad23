@@ -1,0 +1,29 @@
+[
+  {
+    "name": "Lista de Pacientes",
+    "icon": "clipboard-heart-fill",
+    "url": "/admin/pacientes"
+  },
+
+  {
+    "name": "Lista de Médico",
+    "icon": "hospital-fill",
+    "url": "/admin/medicos"
+  },
+  {
+    "name": "Agendamentos",
+    "icon": "calendar-plus-fill",
+    "url": "/admin/agendamento"
+  },
+
+  {
+    "name": "Relatórios",
+    "icon": "table",
+    "url": "/admin/laudo"
+  },  
+  {
+    "name": "Painel Administrativo",
+    "icon": "file-bar-graph-fill",
+    "url": "/admin/painel"
+  }
+]
